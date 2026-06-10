@@ -1,0 +1,62 @@
+{
+  "_comment": "Paste into .claude/settings.json (merge with existing hooks). Update BASE_PATH to your system.",
+  "_base_path": "C:/Users/HP SUPPORT/klipso_transversal/ecc-extracted/hooks",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/HP SUPPORT/klipso_transversal/ecc-extracted/hooks/tdd-enforcer.js\"",
+            "_description": "Block src writes when no test file exists. RED before GREEN."
+          },
+          {
+            "type": "command",
+            "command": "node \"C:/Users/HP SUPPORT/klipso_transversal/ecc-extracted/hooks/confidence-gate.js\"",
+            "_description": "Block writes missing @confidence annotation in first 15 lines."
+          },
+          {
+            "type": "command",
+            "command": "node \"C:/Users/HP SUPPORT/klipso_transversal/ecc-extracted/hooks/spec-gate.js\"",
+            "_description": "Block src writes when docs/spec.md missing at project root."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/HP SUPPORT/klipso_transversal/ecc-extracted/hooks/rule-enforcer.js\"",
+            "_description": "Block sleep, --no-verify, force-push to main."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/HP SUPPORT/klipso_transversal/ecc-extracted/hooks/telemetry-logger.js\"",
+            "_description": "Append JSONL telemetry to ~/.claude/telemetry/hooks.jsonl."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/HP SUPPORT/klipso_transversal/ecc-extracted/hooks/session-evaluator.js\"",
+            "_description": "Write session health summary at end of session."
+          }
+        ]
+      }
+    ]
+  }
+}
